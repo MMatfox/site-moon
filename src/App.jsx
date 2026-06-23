@@ -51,6 +51,13 @@ export default function App() {
     document.documentElement.setAttribute('data-size', textSize);
   }, [textSize]);
 
+  // Update browser tab title dynamically based on active language
+  useEffect(() => {
+    document.title = language === 'en'
+      ? "Hue Craft VR - Discover Hue's Heritage in Virtual Reality"
+      : "Hue Craft VR - Khám phá Di sản Làng nghề Huế qua Thực tế ảo";
+  }, [language]);
+
   // Synchronize points with localStorage
   useEffect(() => {
     localStorage.setItem('hue_craft_points', String(points));

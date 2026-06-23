@@ -60,17 +60,18 @@ export default function AIGuide({ language, signLanguage, currentTab }) {
     window.speechSynthesis.speak(utterance);
   };
 
-  const handleSend = () => {
-    if (!input.trim()) return;
+  const handleSend = (textToSend) => {
+    const messageText = typeof textToSend === 'string' ? textToSend : input;
+    if (!messageText.trim()) return;
     
-    const userMsg = { id: Date.now(), text: input, isBot: false };
+    const userMsg = { id: Date.now(), text: messageText, isBot: false };
     setMessages(prev => [...prev, userMsg]);
     setInput('');
 
     // Simulated AI response based on keyword matching
     setTimeout(() => {
       let botResponse = "";
-      const lower = input.toLowerCase();
+      const lower = messageText.toLowerCase();
 
       if (lower.includes('sình') || lower.includes('sinh') || lower.includes('painting') || lower.includes('tranh')) {
         botResponse = language === 'en'
@@ -116,6 +117,10 @@ export default function AIGuide({ language, signLanguage, currentTab }) {
     if (e.key === 'Enter') handleSend();
   };
 
+  const tags = language === 'en' 
+    ? ['Sinh Paintings', 'Thuy Xuan Incense', 'Phu Cam Hat', 'Vouchers']
+    : ['Tranh Sình', 'Hương Thủy Xuân', 'Nón Phú Cam', 'Voucher'];
+
   return (
     <div className="ai-guide-container">
       {/* Floating Trigger Button */}
@@ -126,7 +131,7 @@ export default function AIGuide({ language, signLanguage, currentTab }) {
             setIsOpen(true);
             setTimeout(() => speakText(messages[messages.length - 1]?.text || ""), 400);
           }}
-          aria-label="Contacter la guide IA Cô Huệ"
+          aria-label={language === 'en' ? "Contact AI Guide Cô Huệ" : "Liên hệ trợ lý ảo Cô Huệ"}
         >
           <div style={{
             background: 'var(--hue-yellow)',
@@ -162,7 +167,7 @@ export default function AIGuide({ language, signLanguage, currentTab }) {
               </div>
               <div>
                 <strong style={{ display: 'block', fontSize: '0.95rem' }}>Cô Huệ</strong>
-                <span style={{ fontSize: '0.7rem', opacity: 0.9 }}>Virtual AI Guide</span>
+                <span style={{ fontSize: '0.7rem', opacity: 0.9 }}>{language === 'en' ? "Virtual AI Guide" : "Trợ lý ảo Di sản"}</span>
               </div>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -172,7 +177,7 @@ export default function AIGuide({ language, signLanguage, currentTab }) {
                   setMute(!mute);
                 }}
                 style={{ background: 'transparent', border: 'none', color: '#fff', cursor: 'pointer' }}
-                title={mute ? "Unmute speech" : "Mute speech"}
+                title={mute ? (language === 'en' ? "Unmute speech" : "Bật âm thanh") : (language === 'en' ? "Mute speech" : "Tắt âm thanh")}
               >
                 {mute ? <VolumeX size={18} /> : <Volume2 size={18} style={{ color: speaking ? 'var(--hue-yellow)' : '#fff' }} />}
               </button>
@@ -194,7 +199,9 @@ export default function AIGuide({ language, signLanguage, currentTab }) {
             {signLanguage && (
               <div className="ai-guide-sign-video perfume-river-wave">
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
-                  <span style={{ fontWeight: 'bold', fontSize: '0.75rem', textShadow: '1px 1px 2px #000' }}>INTERPRÈTE EN LANGUE DES SIGNES</span>
+                  <span style={{ fontWeight: 'bold', fontSize: '0.75rem', textShadow: '1px 1px 2px #000' }}>
+                    {language === 'en' ? "SIGN LANGUAGE INTERPRETER" : "THỦ NGỮ VIÊN"}
+                  </span>
                   <div style={{
                     width: '35px',
                     height: '35px',
@@ -208,7 +215,7 @@ export default function AIGuide({ language, signLanguage, currentTab }) {
                   }}>
                     🖐️
                   </div>
-                  <span style={{ fontSize: '0.6rem', opacity: 0.9 }}>[Interprétation en cours...]</span>
+                  <span style={{ fontSize: '0.6rem', opacity: 0.9 }}>{language === 'en' ? "[Interpreting...]" : "[Đang thông dịch...]"}</span>
                 </div>
               </div>
             )}
@@ -231,7 +238,7 @@ export default function AIGuide({ language, signLanguage, currentTab }) {
                       padding: 0
                     }}
                   >
-                    Lire à haute voix 🔊
+                    {language === 'en' ? "Read aloud 🔊" : "Đọc thành tiếng 🔊"}
                   </button>
                 )}
               </div>
@@ -248,17 +255,10 @@ export default function AIGuide({ language, signLanguage, currentTab }) {
             overflowX: 'auto',
             borderTop: '1px solid var(--border-color)'
           }}>
-            {['Tranh Sình', 'Hương Thủy Xuân', 'Nón Phú Cam', 'Voucher'].map(tag => (
+            {tags.map(tag => (
               <button 
                 key={tag}
-                onClick={() => {
-                  setInput(tag);
-                  // Trigger input update and then programmatically call handleSend
-                  setTimeout(() => {
-                    setInput(tag);
-                    document.getElementById('ai-send-btn')?.click();
-                  }, 50);
-                }}
+                onClick={() => handleSend(tag)}
                 style={{
                   background: 'var(--bg-secondary)',
                   border: '1px solid var(--border-color)',
@@ -285,7 +285,7 @@ export default function AIGuide({ language, signLanguage, currentTab }) {
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyPress}
             />
-            <button id="ai-send-btn" className="ai-guide-send" onClick={handleSend} aria-label="Envoyer message">
+            <button id="ai-send-btn" className="ai-guide-send" onClick={() => handleSend()} aria-label={language === 'en' ? "Send message" : "Gửi tin nhắn"}>
               <Send size={16} />
             </button>
           </div>

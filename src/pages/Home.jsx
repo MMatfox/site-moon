@@ -7,7 +7,7 @@ export default function Home({ setTab, language, signLanguage }) {
   // Translation mappings aligned with structural requirements
   const content = {
     vn: {
-      title: "Découvrez le patrimoine de Hué nhờ thực tế ảo",
+      title: "Khám phá di sản Huế nhờ thực tế ảo",
       description: "Vinh hạnh trải nghiệm không gian văn hóa nhập vai trực tuyến tại các làng nghề truyền thống Huế nhờ thực tế ảo. Tương tác trực tiếp với các hoạt động chế tác, tìm hiểu lịch sử lâu đời và nhận ngay các phần thưởng hấp dẫn từ hệ sinh thái du lịch cố đô.",
       btnStart: "Bắt đầu hành trình",
       btnVillages: "Khám phá các làng nghề",
